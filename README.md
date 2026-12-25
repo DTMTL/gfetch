@@ -7,3 +7,12 @@ nothing especial, this repository is for remind to me whats behind behavior of g
 /etc/os-release: show pretty-name of u OS
 
 > Only Gentoo support!!!
+
+usage:
+
+> gfetch
+
+yes, that's all, only gfetch, nothing more, nothing added, only Gentoo logo and that's all
+
+lenguaje:
+> bash
