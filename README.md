@@ -10,9 +10,9 @@ nothing especial, this repository is for remind to me whats behind behavior of g
 
 usage:
 
->>gfetch
+> gfetch <
 
 yes, that's all, only gfetch, nothing more, nothing added, only Gentoo logo and that's all
 
 lenguaje:
->>bash
+> bash <
