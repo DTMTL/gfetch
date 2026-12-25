@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+c1=$'\e[1;35m'
+c2=$'\e[1;37m'
+reset=$'\e[0m'
+
+if [[ -f /etc/os-release ]]; then
+    . /etc/os-release
+    os="${PRETTY_NAME:-Gentoo Linux}"
+fi
+
+while IFS=':' read -r clave valor; do
+   if [[ "$clave" == "model name"* ]]; then
+      cpu="${valor# }"
+      break
+   fi
+done < /proc/cpuinfo
+
+while IFS=':' read -r clave valor; do
+    case "$clave" in
+        MemTotal)     mem_total="${valor//[^0-9]/}" ;;
+        MemAvailable) mem_avail="${valor//[^0-9]/}" ;;
+    esac
+done < /proc/meminfo
+
+mem_used=$(( (mem_total - mem_avail) / 1024 ))
+mem_total=$(( mem_total / 1024 ))
+
+pkgs=(/var/db/pkg/*/*)
+total_pkgs=${#pkgs[@]}
+
+kernel="$(< /proc/sys/kernel/ostype) $(< /proc/sys/kernel/osrelease)"
+
+for i in {0..7}; do
+    cols1+=$'\e[4'"${i}"'m   '
+done
+
+for i in {0..7}; do
+    cols2+=$'\e[10'"${i}"'m   '
+done
+
+
+cat << EOF
+${c1} _-----_
+${c1}(       \\    ${c2}OS:${reset}   ${os}
+${c1}\\    0   \\   ${c2}CPU:${reset}  ${cpu}
+${c2} \\        )  ${c2}RAM:${reset}  ${mem_used} MiB / ${mem_total} MiB
+${c2} /      _/   ${c2}Pkgs:${reset} ${total_pkgs} (emerge)
+${c2}(     _-     ${c2}Kernel:${reset} ${kernel}
+${c2}\\____-
+${c2}
+${c2}             ${cols1}${reset}
+${c2}              ${reset}
+EOF
